@@ -155,6 +155,10 @@ type CpuOptions struct {
 	// Currently, this option is only supported on M6a, R6a, and C6a instance types.
 	// Valid options are "enabled" and "disabled".
 	AmdSevSnp *string
+	// NestedVirtualization indicates whether nested virtualization is enabled.
+	// Only supported on specific instance types (e.g. M7i/M8i/C7i/C8i/R7i/R8i).
+	// Valid options are "enabled" and "disabled".
+	NestedVirtualization *string
 }
 
 // CapacityReservation contains configuration about the Capacity Reservation to use for the instance.

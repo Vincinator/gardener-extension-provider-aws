@@ -171,6 +171,11 @@ type CpuOptions struct {
 	// Valid options are "enabled" and "disabled".
 	// +optional
 	AmdSevSnp *string `json:"amdSevSnp"`
+	// NestedVirtualization indicates whether nested virtualization is enabled.
+	// Only supported on specific instance types (e.g. M7i/M8i/C7i/C8i/R7i/R8i).
+	// Valid options are "enabled" and "disabled".
+	// +optional
+	NestedVirtualization *string `json:"nestedVirtualization,omitempty"`
 }
 
 // CapacityReservation contains configuration about the Capacity Reservation to use for the instance.

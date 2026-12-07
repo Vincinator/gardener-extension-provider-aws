@@ -196,7 +196,7 @@ func (in *CpuOptions) DeepCopyInto(out *CpuOptions) {
 	}
 	if in.NestedVirtualization != nil {
 		in, out := &in.NestedVirtualization, &out.NestedVirtualization
-		*out = new(string)
+		*out = new(NestedVirtualizationValue)
 		**out = **in
 	}
 	return

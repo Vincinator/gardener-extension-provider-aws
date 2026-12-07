@@ -160,6 +160,16 @@ type InstanceMetadataOptions struct {
 	HTTPPutResponseHopLimit *int32 `json:"httpPutResponseHopLimit,omitempty"`
 }
 
+// NestedVirtualizationValue is a constant for NestedVirtualization values.
+type NestedVirtualizationValue string
+
+const (
+	// NestedVirtualizationEnabled enables nested virtualization.
+	NestedVirtualizationEnabled NestedVirtualizationValue = "enabled"
+	// NestedVirtualizationDisabled disables nested virtualization.
+	NestedVirtualizationDisabled NestedVirtualizationValue = "disabled"
+)
+
 // CpuOptions contains detailed configuration for the number of cores and threads for the instance.
 type CpuOptions struct {
 	// CoreCount specifies the number of CPU cores per instance.
@@ -172,10 +182,11 @@ type CpuOptions struct {
 	// +optional
 	AmdSevSnp *string `json:"amdSevSnp"`
 	// NestedVirtualization indicates whether nested virtualization is enabled.
-	// Only supported on specific instance types (e.g. M7i/M8i/C7i/C8i/R7i/R8i).
+	// Only supported on specific instance types, for example C7i, C8i, M7i, M8i, R7i, R8i, I7i. This list is not
+	// exhaustive, see https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nested-virtualization.html for all supported types.
 	// Valid options are "enabled" and "disabled".
 	// +optional
-	NestedVirtualization *string `json:"nestedVirtualization,omitempty"`
+	NestedVirtualization *NestedVirtualizationValue `json:"nestedVirtualization,omitempty"`
 }
 
 // CapacityReservation contains configuration about the Capacity Reservation to use for the instance.

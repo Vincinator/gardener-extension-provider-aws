@@ -313,35 +313,21 @@ func validateInstanceMetadata(md *apisaws.InstanceMetadataOptions, fldPath *fiel
 	return allErrs
 }
 
+func validateEnum[T ~string](v *T, values []T, fldPath *field.Path) field.ErrorList {
+	if v == nil || slices.Contains(values, *v) {
+		return nil
+	}
+	return field.ErrorList{field.NotSupported(fldPath, *v, values)}
+}
+
 func validateCpuOptions(cpuOptions *apisaws.CpuOptions, fldPath *field.Path) field.ErrorList {
 	var allErrs field.ErrorList
 	if cpuOptions == nil {
 		return allErrs
 	}
 
-	if cpuOptions.AmdSevSnp != nil {
-		amdSevSnp := ec2types.AmdSevSnpSpecification(*cpuOptions.AmdSevSnp)
-		allowed := amdSevSnp.Values()
-		if !slices.Contains(allowed, amdSevSnp) {
-			allErrs = append(allErrs, field.NotSupported(
-				fldPath.Child("amdSevSnp"),
-				amdSevSnp,
-				allowed,
-			))
-		}
-	}
-
-	if cpuOptions.NestedVirtualization != nil {
-		nestedVirt := ec2types.NestedVirtualizationSpecification(*cpuOptions.NestedVirtualization)
-		allowed := nestedVirt.Values()
-		if !slices.Contains(allowed, nestedVirt) {
-			allErrs = append(allErrs, field.NotSupported(
-				fldPath.Child("nestedVirtualization"),
-				nestedVirt,
-				allowed,
-			))
-		}
-	}
+	allErrs = append(allErrs, validateEnum((*ec2types.AmdSevSnpSpecification)(cpuOptions.AmdSevSnp), ec2types.AmdSevSnpSpecificationEnabled.Values(), fldPath.Child("amdSevSnp"))...)
+	allErrs = append(allErrs, validateEnum(cpuOptions.NestedVirtualization, []apisaws.NestedVirtualizationValue{apisaws.NestedVirtualizationEnabled, apisaws.NestedVirtualizationDisabled}, fldPath.Child("nestedVirtualization"))...)
 
 	coreSet := cpuOptions.CoreCount != nil
 	threadsSet := cpuOptions.ThreadsPerCore != nil

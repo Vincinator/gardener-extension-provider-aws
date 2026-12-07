@@ -1584,34 +1584,15 @@ var _ = Describe("Machines", func() {
 						Expect(got).To(Equal(want))
 					})
 
-					It("should include NestedVirtualization in hash data when k8s version >= 1.34", func() {
+					It("should only change the hash data when NestedVirtualization is set", func() {
 						pool.KubernetesVersion = ptr.To("1.34.0")
-						workerConfig.CpuOptions.NestedVirtualization = ptr.To("enabled")
-						workerConfig.NodeTemplate = &extensionsv1alpha1.NodeTemplate{
-							Capacity: w.Spec.Pools[0].NodeTemplate.Capacity.DeepCopy(),
-						}
+						base, err := ComputeAdditionalHashDataV2(pool, &workerConfig)
+						Expect(err).NotTo(HaveOccurred())
+
+						workerConfig.CpuOptions.NestedVirtualization = ptr.To(api.NestedVirtualizationEnabled)
 						got, err := ComputeAdditionalHashDataV2(pool, &workerConfig)
 						Expect(err).NotTo(HaveOccurred())
-						want := []string{
-							"true",
-							"10Gi",
-							"type1",
-							"true",
-							"20Gi",
-							"type2",
-							"false",
-							"cpu=8",
-							"gpu=1",
-							"memory=137438953472",
-							"name1",
-							"arn",
-							"required",
-							"1",
-							"4",
-							"2",
-							"enabled",
-						}
-						Expect(got).To(Equal(want))
+						Expect(got).To(Equal(append(base, "enabled")))
 					})
 				})
 

@@ -250,7 +250,7 @@ func (w *WorkerDelegate) generateMachineConfig(ctx context.Context) error {
 			if cpuOptions := workerConfig.CpuOptions; cpuOptions != nil {
 				machineClassProviderSpec.CPUOptions = &awsmachineapi.CPUOptions{
 					AmdSevSnp:            cpuOptions.AmdSevSnp,
-					NestedVirtualization: cpuOptions.NestedVirtualization,
+					NestedVirtualization: (*string)(cpuOptions.NestedVirtualization),
 				}
 
 				if cpuOptions.CoreCount != nil && cpuOptions.ThreadsPerCore != nil {
@@ -746,7 +746,7 @@ func appendHashDataForWorkerConfig(hashData []string, workerConfig *awsapi.Worke
 			hashData = append(hashData, strconv.FormatInt(int64(*workerConfig.CpuOptions.ThreadsPerCore), 10))
 		}
 		if workerConfig.CpuOptions.NestedVirtualization != nil {
-			hashData = append(hashData, *workerConfig.CpuOptions.NestedVirtualization)
+			hashData = append(hashData, string(*workerConfig.CpuOptions.NestedVirtualization))
 		}
 	}
 

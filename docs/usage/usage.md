@@ -658,7 +658,7 @@ The `instanceMetadataOptions` controls access to the instance metadata service (
 
 You can find more information regarding the options in the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html).
 
-`cpuOptions` grants more finegrained control over the worker's CPU configuration. It has two attributes:
+`cpuOptions` grants more finegrained control over the worker's CPU configuration. It has the following attributes:
 - `coreCount`: Specify a custom amount of cores the instance should be configured with.
 - `threadsPerCore`: How many threads should there be on each core. Set to `1` to disable multi-threading.
 - `amdSevSnp`: Possible values are `enabled` or `disabled`. 
@@ -667,10 +667,9 @@ Only certain instance types support this feature.
 For more information, please refer to the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amd-sev-snp.html).
 - `nestedVirtualization`: Possible values are `enabled` or `disabled`.
 If set to `enabled`, the instance will be launched with nested virtualization enabled, making `/dev/kvm` available on the host.
-Only certain instance families support this feature (e.g. C7i, C8i, M7i, M8i, R7i, R8i, I7i).
-For more information, please refer to the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nested-virtualization.html).
+Only certain instance families support this feature, for example C7i, C8i, M7i, M8i, R7i, R8i, I7i. This list is not exhaustive; see the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nested-virtualization.html) for all supported instance types.
 
-Note that if you decide to configure `cpuOptions` _both_ these values need to be provided. For a list of valid combinations of these values refer to the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cpu-options-supported-instances-values.html).
+Note that `coreCount` and `threadsPerCore` must be provided together. For a list of valid combinations of these values refer to the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cpu-options-supported-instances-values.html).
 
 The `nodeTemplate.virtualCapacity` can be used to specify [node extended resources](https://kubernetes.io/docs/tasks/administer-cluster/extended-resource-node/) that are _hot-updated_ on nodes belonging to the pool. There are currently some caveats wrt rollouts
  - If the `providerConfig` section has not yet been defined for the pool, then a rollout is un-avoidable.

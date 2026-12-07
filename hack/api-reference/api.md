@@ -304,12 +304,12 @@ string
 <td>
 <code>nestedVirtualization</code></br>
 <em>
-string
+<a href="#nestedvirtualizationvalue">NestedVirtualizationValue</a>
 </em>
 </td>
 <td>
 <em>(Optional)</em>
-<p>NestedVirtualization indicates whether nested virtualization is enabled.<br />Only supported on specific instance types (e.g. M7i/M8i/C7i/C8i/R7i/R8i).<br />Valid options are "enabled" and "disabled".</p>
+<p>NestedVirtualization indicates whether nested virtualization is enabled.<br />Only supported on specific instance types, for example C7i, C8i, M7i, M8i, R7i, R8i, I7i. This list is not<br />exhaustive, see https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nested-virtualization.html for all supported types.<br />Valid options are "enabled" and "disabled".</p>
 </td>
 </tr>
 
@@ -1501,6 +1501,20 @@ string
 
 <p>
 ModeType defines the type of object lock mode for immutability settings.
+</p>
+
+
+<h3 id="nestedvirtualizationvalue">NestedVirtualizationValue
+</h3>
+<p><em>Underlying type: string</em></p>
+
+
+<p>
+(<em>Appears on:</em><a href="#cpuoptions">CpuOptions</a>)
+</p>
+
+<p>
+NestedVirtualizationValue is a constant for NestedVirtualization values.
 </p>
 
 
